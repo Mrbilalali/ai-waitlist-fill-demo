@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI Waitlist Fill Demo — Bilal Ali, AI Automation Expert</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Waitlist Fill Demo - Interactive Demo" />
+    <meta property="og:description" content="Interactive demo: a cancellation opens a chair. The AI texts the waitlist in seconds — and fills it before the front desk sees it." />
+    <meta property="og:url" content="https://ai-waitlist-fill-demo-mr-bilal-alis-projects.vercel.app/" />
+    <meta property="og:image" content="https://ai-waitlist-fill-demo-mr-bilal-alis-projects.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Waitlist Fill Demo - Interactive Demo" />
+    <meta name="twitter:description" content="Interactive demo: a cancellation opens a chair. The AI texts the waitlist in seconds — and fills it before the front desk sees it." />
+    <meta name="twitter:image" content="https://ai-waitlist-fill-demo-mr-bilal-alis-projects.vercel.app/og-image.png" />
+
+    <meta name="description" content="Interactive scripted demo: watch an AI fill a cancelled dental appointment from the waitlist in seconds. By Bilal Ali, AI Automation Expert." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #fcfcff;
+        --surface: #ffffff;
+        --panel: #eef0fe;
+        --panel-soft: #f5f6fe;
+        --ink: #10101e;
+        --body: #4c4c60;
+        --line: #dddff2;
+        --primary: #2b2bd0;
+        --primary-dark: #2323b8;
+        --highlight: #3233ef;
+        --accent-text: #2b2bd0;
+        --cta: #f76707;
+        --cta-dark: #d9480f;
+        --bubble-in: #eef0fe;
+        --phone-line: #c9cbe8;
+        --shadow: 0 18px 44px rgba(16, 16, 46, 0.10);
+        --shadow-sm: 0 6px 18px rgba(16, 16, 46, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b17;
+          --surface: #14142a;
+          --panel: #1d1d3d;
+          --panel-soft: #191934;
+          --ink: #f3f3fb;
+          --body: #b7b7d1;
+          --line: #2d2d55;
+          --accent-text: #9a9bff;
+          --bubble-in: #23234a;
+          --phone-line: #34345f;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+          --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", sans-serif; color: var(--ink); margin: 0; line-height: 1.15; }
+      p { margin: 0; }
+      a { color: var(--accent-text); }
+      button { font-family: inherit; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; border-radius: 6px; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 52px 0 30px; text-align: center; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--panel); color: var(--accent-text);
+        border: 1px solid var(--line);
+        font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+        padding: 7px 14px; border-radius: 999px;
+      }
+      .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--highlight); flex: none; }
+      .hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; letter-spacing: -0.02em; margin: 20px auto 10px; max-width: 720px; }
+      .hero h1 .hl { color: var(--primary); }
+      @media (prefers-color-scheme: dark) { .hero h1 .hl { color: var(--accent-text); } }
+      .hero .tagline { font-size: clamp(17px, 2.6vw, 21px); font-weight: 600; color: var(--ink); max-width: 640px; margin: 0 auto; }
+      .hero .promise { font-size: clamp(16px, 2.4vw, 19px); max-width: 620px; margin: 12px auto 0; }
+      .hero .byline { margin-top: 14px; font-size: 14px; }
+      .hero .byline strong { color: var(--ink); }
+
+      .startbar {
+        margin: 30px auto 0; max-width: 560px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center;
+      }
+      .timerbox { text-align: left; min-width: 128px; }
+      .timerbox .tlabel { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--body); }
+      .timerbox .tvalue { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 34px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+      .timerbox .tvalue small { font-size: 16px; color: var(--body); }
+      .btn-start {
+        background: var(--primary); color: #fff; border: none;
+        font-size: 17px; font-weight: 700; padding: 14px 30px; border-radius: 12px;
+        min-height: 52px; box-shadow: var(--shadow-sm);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn-start:hover:not(:disabled) { background: var(--primary-dark); }
+      .btn-start:disabled { opacity: 0.55; cursor: default; }
+      .startnote { width: 100%; font-size: 13px; text-align: center; }
+
+      .steps {
+        margin: 26px auto 0; max-width: 760px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      }
+      .step {
+        background: var(--panel-soft); border: 1px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; text-align: left;
+      }
+      .step .n {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 26px; height: 26px; border-radius: 50%;
+        background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+      }
+      .step p { font-size: 14px; }
+      .step p strong { color: var(--ink); display: block; font-size: 15px; margin-bottom: 2px; }
+
+      /* ---------- Stage ---------- */
+      .stage { padding: 18px 0 8px; }
+      .hidden { display: none !important; }
+
+      .eventcard {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow-sm); padding: 16px 18px;
+        display: flex; gap: 14px; align-items: flex-start;
+        max-width: 860px; margin: 0 auto;
+      }
+      .eventcard .icon {
+        flex: none; width: 42px; height: 42px; border-radius: 12px;
+        background: var(--panel); display: flex; align-items: center; justify-content: center;
+      }
+      .eventcard h3 { font-size: 16px; margin-bottom: 3px; }
+      .eventcard p { font-size: 14px; }
+      .eventcard .when { margin-left: auto; flex: none; text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent-text); font-weight: 600; }
+
+      .stagegrid {
+        margin: 22px auto 0; max-width: 960px;
+        display: grid; grid-template-columns: 400px 1fr; gap: 22px; align-items: start;
+      }
+
+      /* Phone */
+      .phone {
+        background: var(--surface); border: 1.5px solid var(--phone-line); border-radius: 38px;
+        box-shadow: var(--shadow); overflow: hidden; width: 100%; max-width: 400px; margin: 0 auto;
+      }
+      .phone-notch { height: 22px; display: flex; align-items: center; justify-content: center; }
+      .phone-notch span { width: 96px; height: 6px; border-radius: 3px; background: var(--line); display: block; }
+      .phone-head {
+        display: flex; align-items: center; gap: 11px;
+        padding: 10px 16px 12px; border-bottom: 1px solid var(--line);
+      }
+      .avatar {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: var(--primary); color: #fff; font-weight: 700; font-size: 14px;
+        display: flex; align-items: center; justify-content: center; font-family: "Archivo", sans-serif;
+      }
+      .phone-head .who { min-width: 0; }
+      .phone-head .who strong { display: block; color: var(--ink); font-size: 15px; line-height: 1.25; }
+      .phone-head .who span { font-size: 12.5px; }
+      .simtag {
+        margin-left: auto; flex: none; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+        color: var(--accent-text); background: var(--panel); border: 1px solid var(--line);
+        padding: 4px 9px; border-radius: 999px; text-transform: uppercase;
+      }
+      .thread {
+        height: 380px; overflow-y: auto; padding: 16px 14px 10px;
+        display: flex; flex-direction: column; gap: 9px;
+        background: var(--panel-soft);
+      }
+      .thread .dayline { text-align: center; font-size: 12px; color: var(--body); margin: 2px 0 4px; }
+      .msg { max-width: 82%; padding: 10px 13px; border-radius: 18px; font-size: 14.5px; line-height: 1.45; overflow-wrap: break-word; }
+      .msg.ai { align-self: flex-start; background: var(--bubble-in); color: var(--ink); border-bottom-left-radius: 6px; }
+      .msg.me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 6px; }
+      .msg .meta { display: block; font-size: 11px; margin-top: 5px; opacity: 0.75; }
+      .typing { align-self: flex-start; background: var(--bubble-in); border-radius: 18px; border-bottom-left-radius: 6px; padding: 13px 15px; display: inline-flex; gap: 5px; }
+      .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); display: block; animation: bounce 1.1s infinite; }
+      .typing i:nth-child(2) { animation-delay: 0.15s; }
+      .typing i:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+      .chips { padding: 12px 14px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+      .chips .chips-label { font-size: 12.5px; margin-bottom: 9px; }
+      .chips .row { display: flex; flex-direction: column; gap: 8px; }
+      .chip {
+        width: 100%; text-align: left; min-height: 46px;
+        background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary);
+        font-size: 15px; font-weight: 600; padding: 11px 16px; border-radius: 999px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      @media (prefers-color-scheme: dark) { .chip { color: var(--accent-text); border-color: var(--accent-text); } }
+      .chip:hover { background: var(--primary); color: #fff; }
+      .chips-empty { font-size: 13px; text-align: center; padding: 4px 0 2px; }
+
+      /* Side panels */
+      .sidecol { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow-sm); padding: 16px 18px;
+      }
+      .panel h3 { font-size: 15px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+      .panel .sub { font-size: 13px; margin-bottom: 10px; }
+      .wl-row { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-top: 1px solid var(--line); }
+      .wl-row:first-of-type { border-top: none; }
+      .wl-num {
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--panel); color: var(--accent-text); font-weight: 700; font-size: 13px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .wl-row .person { min-width: 0; }
+      .wl-row .person strong { display: block; color: var(--ink); font-size: 14.5px; line-height: 1.3; }
+      .wl-row .person span { font-size: 12.5px; }
+      .status {
+        margin-left: auto; flex: none; font-size: 12px; font-weight: 700;
+        padding: 4px 10px; border-radius: 999px; background: var(--panel); color: var(--body);
+        border: 1px solid var(--line); text-align: center;
+      }
+      .status.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+      .status.done { background: var(--panel); color: var(--accent-text); border-color: var(--primary); }
+
+      .feed { list-style: none; margin: 6px 0 0; padding: 0; }
+      .feed li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; align-items: flex-start; }
+      .feed li:first-child { border-top: none; }
+      .feed .ftime { flex: none; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent-text); font-weight: 600; padding-top: 2px; min-width: 46px; }
+      .feed .fempty { font-size: 14px; padding: 6px 0; }
+
+      /* ---------- Outcome ---------- */
+      .outcome { padding: 26px 0 10px; }
+      .outcome-card {
+        max-width: 860px; margin: 0 auto;
+        background: var(--surface); border: 1.5px solid var(--primary); border-radius: 22px;
+        box-shadow: var(--shadow); padding: 26px 26px 22px;
+      }
+      .outcome-top { display: flex; gap: 16px; align-items: flex-start; }
+      .checkbadge {
+        flex: none; width: 52px; height: 52px; border-radius: 50%;
+        background: var(--primary); display: flex; align-items: center; justify-content: center;
+      }
+      .outcome-card h2 { font-size: clamp(21px, 3.4vw, 27px); margin-bottom: 5px; }
+      .outcome-card .osub { font-size: 15.5px; }
+      .elapsed-line { margin-top: 12px; font-size: 15px; color: var(--ink); }
+      .elapsed-line strong { font-family: "IBM Plex Mono", monospace; color: var(--accent-text); font-size: 19px; }
+      .did { margin-top: 20px; background: var(--panel-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+      .did h3 { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+      .did ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .did li { display: flex; gap: 10px; font-size: 14.5px; align-items: flex-start; }
+      .did li svg { flex: none; margin-top: 3px; }
+      .preview { margin-top: 18px; }
+      .preview .plabel { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--body); margin-bottom: 8px; }
+      .preview .bubble {
+        background: var(--bubble-in); color: var(--ink); border-radius: 18px; border-bottom-left-radius: 6px;
+        padding: 12px 15px; font-size: 14.5px; max-width: 480px; line-height: 1.45;
+      }
+      .preview .bubble .meta { display: block; font-size: 11px; margin-top: 5px; color: var(--body); }
+
+      .cta-block { max-width: 860px; margin: 22px auto 0; text-align: center; padding: 8px 0 0; }
+      .cta-block h2 { font-size: clamp(22px, 3.6vw, 30px); margin-bottom: 8px; }
+      .cta-block p { max-width: 560px; margin: 0 auto; font-size: 16px; }
+      .btn-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        background: var(--cta); color: #fff; text-decoration: none;
+        font-size: 18px; font-weight: 700; padding: 16px 34px; border-radius: 13px;
+        min-height: 56px; margin-top: 20px; box-shadow: var(--shadow-sm);
+        transition: background 0.15s ease;
+      }
+      .btn-cta:hover { background: var(--cta-dark); }
+      .cta-quiet { margin-top: 13px; font-size: 14px; }
+      .replay-row { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+      .btn-replay {
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+        font-size: 15px; font-weight: 600; padding: 11px 24px; border-radius: 11px; min-height: 46px;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .btn-replay:hover { border-color: var(--primary); color: var(--accent-text); }
+
+      footer { margin-top: 46px; border-top: 1px solid var(--line); padding: 24px 0 34px; }
+      footer .wrap { max-width: 860px; }
+      footer p { font-size: 13.5px; text-align: center; }
+      footer p + p { margin-top: 8px; }
+      footer strong { color: var(--ink); }
+
+      @media (max-width: 820px) {
+        .stagegrid { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
+        .step { display: flex; gap: 12px; align-items: flex-start; }
+        .step .n { margin-bottom: 0; flex: none; }
+        .thread { height: 340px; }
+        .eventcard .when { display: none; }
+        .hero { padding-top: 38px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .typing i { animation: none; opacity: 0.8; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="wrap">
+          <span class="badge"><span class="dot"></span>Interactive demo &middot; Scripted simulation</span>
+          <h1>The AI Waitlist Fill <span class="hl">Demo</span></h1>
+          <p class="tagline">AI voice agents that answer every lead in 60 seconds.</p>
+          <p class="promise">A cancellation just opened a chair. Watch the AI fill it before the front desk even sees it.</p>
+          <p class="byline">Built by <strong>Bilal Ali</strong>, AI Automation Expert &middot; for US small businesses &amp; agencies</p>
+
+          <div class="startbar">
+            <div class="timerbox">
+              <div class="tlabel">Elapsed time</div>
+              <div class="tvalue"><span id="timerMain">0.0</span><small>s</small></div>
+            </div>
+            <button class="btn-start" id="startBtn" type="button">Start the demo</button>
+            <p class="startnote">You play Maya Chen, first on the waitlist. The whole demo takes under 90 seconds.</p>
+          </div>
+
+          <div class="steps" aria-hidden="true">
+            <div class="step"><span class="n">1</span><p><strong>A patient cancels</strong>Tomorrow&rsquo;s 10:00 AM cleaning opens up at a fictional dental studio.</p></div>
+            <div class="step"><span class="n">2</span><p><strong>The AI texts the waitlist</strong>In order, starting with you &mdash; Maya Chen, first in line.</p></div>
+            <div class="step"><span class="n">3</span><p><strong>The chair gets filled</strong>Whoever confirms first is booked, and the front desk is notified.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STAGE ================= -->
+      <section class="stage hidden" id="stage" aria-label="Demo simulation">
+        <div class="wrap">
+          <div class="eventcard" id="eventCard">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2b2bd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <div>
+              <h3>Cancellation received</h3>
+              <p>A patient just cancelled their cleaning. The slot is open and the AI is already working on it &mdash; no one at the front desk has touched it yet.</p>
+            </div>
+            <div class="when">TOMORROW<br />10:00 AM<br />CLEANING</div>
+          </div>
+
+          <div class="stagegrid">
+            <!-- Phone -->
+            <div class="phone" aria-label="Simulated text message thread">
+              <div class="phone-notch" aria-hidden="true"><span></span></div>
+              <div class="phone-head">
+                <div class="avatar" aria-hidden="true">WC</div>
+                <div class="who">
+                  <strong>Willow Creek Dental Studio</strong>
+                  <span>Texting Maya Chen &middot; (555) 014-2287</span>
+                </div>
+                <span class="simtag">Simulated</span>
+              </div>
+              <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Simulated SMS conversation"></div>
+              <div class="chips" id="chips">
+                <p class="chips-empty">The AI is about to text you&hellip;</p>
+              </div>
+            </div>
+
+            <!-- Side panels -->
+            <div class="sidecol">
+              <div class="panel">
+                <h3>Waitlist &mdash; Cleaning</h3>
+                <p class="sub">Matched by service and texted in this order. You are #1, Maya.</p>
+                <div class="wl-row">
+                  <span class="wl-num">1</span>
+                  <div class="person"><strong>Maya Chen (you)</strong><span>(555) 014-2287 &middot; wants mornings</span></div>
+                  <span class="status" id="statusMaya">Waiting</span>
+                </div>
+                <div class="wl-row">
+                  <span class="wl-num">2</span>
+                  <div class="person"><strong>Daniel Reyes</strong><span>(555) 014-3390 &middot; any time</span></div>
+                  <span class="status" id="statusDaniel">Waiting</span>
+                </div>
+                <div class="wl-row">
+                  <span class="wl-num">3</span>
+                  <div class="person"><strong>Priya Nair</strong><span>(555) 014-7712 &middot; afternoons</span></div>
+                  <span class="status" id="statusPriya">Waiting</span>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h3>AI activity</h3>
+                <p class="sub">Everything the AI does, as it happens. Timer: <strong style="color:var(--accent-text); font-family:'IBM Plex Mono',monospace;"><span id="timerSide">0.0</span>s</strong></p>
+                <ul class="feed" id="feed">
+                  <li class="fempty" id="feedEmpty">Waiting for the cancellation to land&hellip;</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= OUTCOME ================= -->
+      <section class="outcome hidden" id="outcome" aria-label="Demo outcome">
+        <div class="wrap">
+          <div class="outcome-card">
+            <div class="outcome-top">
+              <div class="checkbadge" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <h2 id="outcomeTitle"></h2>
+                <p class="osub" id="outcomeSub"></p>
+                <p class="elapsed-line" id="outcomeElapsed"></p>
+              </div>
+            </div>
+            <div class="did">
+              <h3>What the AI did</h3>
+              <ul id="didList"></ul>
+            </div>
+            <div class="preview hidden" id="previewBox">
+              <p class="plabel">Simulated confirmation text &mdash; preview</p>
+              <div class="bubble"><span id="previewText"></span><span class="meta">Willow Creek Dental Studio &middot; simulated message, not actually sent</span></div>
+            </div>
+          </div>
+
+          <div class="cta-block">
+            <h2>Want this watching your schedule?</h2>
+            <p>The same system can answer your phones, text your waitlist, and fill cancellations while your team focuses on the patients in the room.</p>
+            <a class="btn-cta" href="https://cal.com/mrbilalali/discovery-call" target="_blank" rel="noopener">Book a discovery call
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <p class="cta-quiet">A short, no-pressure call with Bilal Ali to see if this fits your business. Prefer to watch again first? Replay the demo below.</p>
+            <div class="replay-row">
+              <button class="btn-replay" id="replayBtn" type="button">Start over</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>Honest note:</strong> this is a scripted, interactive simulation. Willow Creek Dental Studio, Maya Chen, and the other patients are fictional, and the (555) phone numbers are fake. No real calls, texts, or bookings happen here, and no data is collected.</p>
+        <p>Demo by Bilal Ali, AI Automation Expert &middot; AI voice agents that answer every lead in 60 seconds.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var startBtn = document.getElementById("startBtn");
+        var replayBtn = document.getElementById("replayBtn");
+        var stage = document.getElementById("stage");
+        var outcome = document.getElementById("outcome");
+        var thread = document.getElementById("thread");
+        var chips = document.getElementById("chips");
+        var feed = document.getElementById("feed");
+        var timerMain = document.getElementById("timerMain");
+        var timerSide = document.getElementById("timerSide");
+        var statusMaya = document.getElementById("statusMaya");
+        var statusDaniel = document.getElementById("statusDaniel");
+        var statusPriya = document.getElementById("statusPriya");
+        var outcomeTitle = document.getElementById("outcomeTitle");
+        var outcomeSub = document.getElementById("outcomeSub");
+        var outcomeElapsed = document.getElementById("outcomeElapsed");
+        var didList = document.getElementById("didList");
+        var previewBox = document.getElementById("previewBox");
+        var previewText = document.getElementById("previewText");
+
+        /* ----- Timer: pure interval tick counting (never freezes) ----- */
+        var tenths = 0;
+        var timerId = null;
+        function renderTimer() {
+          var s = (tenths / 10).toFixed(1);
+          timerMain.textContent = s;
+          timerSide.textContent = s;
+        }
+        function startTimer() {
+          stopTimer();
+          tenths = 0;
+          renderTimer();
+          timerId = setInterval(function () { tenths += 1; renderTimer(); }, 100);
+        }
+        function stopTimer() {
+          if (timerId !== null) { clearInterval(timerId); timerId = null; }
+        }
+        function elapsedStr() { return (tenths / 10).toFixed(1); }
+
+        /* ----- Scheduled steps, all cleared on reset ----- */
+        var pending = [];
+        function later(fn, ms) {
+          var id = setTimeout(fn, ms);
+          pending.push(id);
+          return id;
+        }
+        function clearPending() {
+          for (var i = 0; i < pending.length; i++) clearTimeout(pending[i]);
+          pending = [];
+        }
+
+        /* ----- Thread helpers ----- */
+        function scrollThread() { thread.scrollTop = thread.scrollHeight; }
+        function addDayline() {
+          var d = document.createElement("p");
+          d.className = "dayline";
+          d.textContent = "Today · Text message conversation (simulated)";
+          thread.appendChild(d);
+        }
+        function addMsg(who, text, meta) {
+          var m = document.createElement("div");
+          m.className = "msg " + who;
+          m.textContent = text;
+          if (meta) {
+            var s = document.createElement("span");
+            s.className = "meta";
+            s.textContent = meta;
+            m.appendChild(s);
+          }
+          thread.appendChild(m);
+          scrollThread();
+          return m;
+        }
+        var typingEl = null;
+        function showTyping() {
+          hideTyping();
+          typingEl = document.createElement("div");
+          typingEl.className = "typing";
+          typingEl.setAttribute("aria-hidden", "true");
+          typingEl.innerHTML = "<i></i><i></i><i></i>";
+          thread.appendChild(typingEl);
+          scrollThread();
+        }
+        function hideTyping() {
+          if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+          typingEl = null;
+        }
+
+        /* ----- Feed helpers ----- */
+        function addFeed(text) {
+          var empty = document.getElementById("feedEmpty");
+          if (empty) empty.parentNode.removeChild(empty);
+          var li = document.createElement("li");
+          var t = document.createElement("span");
+          t.className = "ftime";
+          t.textContent = "+" + elapsedStr() + "s";
+          var body = document.createElement("span");
+          body.textContent = text;
+          li.appendChild(t);
+          li.appendChild(body);
+          feed.appendChild(li);
+        }
+        function setStatus(el, text, cls) {
+          el.textContent = text;
+          el.className = "status" + (cls ? " " + cls : "");
+        }
+
+        /* ----- Chips ----- */
+        function clearChips(note) {
+          chips.innerHTML = "";
+          if (note) {
+            var p = document.createElement("p");
+            p.className = "chips-empty";
+            p.textContent = note;
+            chips.appendChild(p);
+          }
+        }
+        function showChips(label, options) {
+          chips.innerHTML = "";
+          var lab = document.createElement("p");
+          lab.className = "chips-label";
+          lab.textContent = label;
+          chips.appendChild(lab);
+          var row = document.createElement("div");
+          row.className = "row";
+          options.forEach(function (opt) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.textContent = opt.label;
+            b.addEventListener("click", function () { opt.onPick(); });
+            row.appendChild(b);
+          });
+          chips.appendChild(row);
+        }
+
+        var CHECK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2b2bd0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+        /* ----- Outcome ----- */
+        function showOutcome(cfg) {
+          stopTimer();
+          var secs = elapsedStr();
+          outcomeTitle.textContent = cfg.title;
+          outcomeSub.textContent = cfg.sub;
+          outcomeElapsed.innerHTML = "";
+          outcomeElapsed.appendChild(document.createTextNode(cfg.elapsedLead + " "));
+          var strong = document.createElement("strong");
+          strong.textContent = secs + " seconds";
+          outcomeElapsed.appendChild(strong);
+          outcomeElapsed.appendChild(document.createTextNode(cfg.elapsedTail));
+          didList.innerHTML = "";
+          cfg.did.forEach(function (item) {
+            var li = document.createElement("li");
+            li.innerHTML = CHECK + "<span></span>";
+            li.querySelector("span").textContent = item;
+            didList.appendChild(li);
+          });
+          if (cfg.preview) {
+            previewText.textContent = cfg.preview;
+            previewBox.classList.remove("hidden");
+          } else {
+            previewBox.classList.add("hidden");
+          }
+          outcome.classList.remove("hidden");
+          later(function () {
+            outcome.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 60);
+        }
+
+        /* ----- Branches ----- */
+        function branchYes() {
+          clearChips("You replied as Maya.");
+          addMsg("me", "Yes, I'll take it", "Maya Chen · (555) 014-2287");
+          addFeed("Maya Chen replied: yes, she will take the slot.");
+          setStatus(statusMaya, "Confirming…", "active");
+          later(showTyping, 500);
+          later(function () {
+            hideTyping();
+            addMsg("ai", "You're booked, Maya! Tomorrow at 10:00 AM for your cleaning at Willow Creek Dental Studio. We've let the front desk know — see you then.", "Willow Creek Dental Studio · simulated");
+            setStatus(statusMaya, "Booked · 10:00 AM", "done");
+            addFeed("Booked: Maya Chen, tomorrow 10:00 AM cleaning. Slot locked.");
+            addFeed("Front desk notified of the new booking.");
+          }, 1900);
+          later(function () {
+            showOutcome({
+              title: "Chair filled — tomorrow 10:00 AM booked for Maya Chen",
+              sub: "The cancellation never became an empty chair. Maya, first on the waitlist, claimed the slot and the booking is on the calendar.",
+              elapsedLead: "From cancellation to confirmed booking in",
+              elapsedTail: " — before the front desk even saw the opening.",
+              did: [
+                "Detected the cancellation the moment it hit the schedule",
+                "Matched the waitlist by service — cleaning — and found Maya first in line",
+                "Texted Maya the offer and held the 10:00 AM slot while she decided",
+                "Booked the appointment the second she confirmed",
+                "Notified the front desk, so the day sheet is already up to date"
+              ],
+              preview: "Hi Maya, you're confirmed for tomorrow at 10:00 AM at Willow Creek Dental Studio for your cleaning. Reply C if you need to cancel."
+            });
+          }, 2900);
+        }
+
+        function branchCant() {
+          clearChips("You replied as Maya.");
+          addMsg("me", "Can't make tomorrow", "Maya Chen · (555) 014-2287");
+          setStatus(statusMaya, "Passed", "");
+          later(showTyping, 500);
+          later(function () {
+            hideTyping();
+            addMsg("ai", "No problem at all, Maya — thanks for letting us know so quickly. You're keeping your place on the waitlist, and we'll text you first when the next cleaning opens up.", "Willow Creek Dental Studio · simulated");
+            addFeed("Maya passed on this slot — she keeps her waitlist spot.");
+          }, 1900);
+          later(function () {
+            setStatus(statusDaniel, "Offered", "active");
+            addFeed("Offer instantly texted to Daniel Reyes, #2 on the waitlist.");
+          }, 3000);
+          later(function () {
+            addFeed("Daniel Reyes replied: yes — he can make tomorrow 10:00 AM.");
+          }, 4600);
+          later(function () {
+            setStatus(statusDaniel, "Booked · 10:00 AM", "done");
+            setStatus(statusMaya, "Still on waitlist", "");
+            addFeed("Booked: Daniel Reyes, tomorrow 10:00 AM cleaning. Slot locked.");
+            addFeed("Front desk notified of the new booking.");
+          }, 5400);
+          later(function () {
+            showOutcome({
+              title: "Chair filled — next waitlist patient confirmed",
+              sub: "Maya couldn't make it, so the AI moved straight down the list. Daniel Reyes confirmed, and tomorrow's 10:00 AM chair is filled anyway.",
+              elapsedLead: "From cancellation to a confirmed booking in",
+              elapsedTail: " — with zero calls from the front desk.",
+              did: [
+                "Detected the cancellation the moment it hit the schedule",
+                "Matched the waitlist by service — cleaning — and texted Maya first",
+                "Maya declined, so the AI kept her on the waitlist for next time",
+                "Instantly offered the slot to Daniel Reyes, #2 on the list",
+                "Booked Daniel when he confirmed and notified the front desk"
+              ],
+              preview: null
+            });
+          }, 6400);
+        }
+
+        function branchLater() {
+          clearChips("You replied as Maya.");
+          addMsg("me", "What about later this week?", "Maya Chen · (555) 014-2287");
+          later(showTyping, 500);
+          later(function () {
+            hideTyping();
+            addMsg("ai", "Of course, Maya. For a cleaning I can offer Friday at 2:00 PM or Monday at 9:30 AM. Tap one below and it's yours — and I'll pass tomorrow's 10:00 AM slot to the next person on the waitlist.", "Willow Creek Dental Studio · simulated");
+            showChips("Pick a time for Maya:", [
+              { label: "Fri 2:00 PM", onPick: function () { pickAlt("Friday", "2:00 PM", "Fri 2:00 PM"); } },
+              { label: "Mon 9:30 AM", onPick: function () { pickAlt("Monday", "9:30 AM", "Mon 9:30 AM"); } }
+            ]);
+          }, 2000);
+        }
+
+        function pickAlt(dayName, time, shortLabel) {
+          clearChips("You picked " + shortLabel + " for Maya.");
+          addMsg("me", dayName + " at " + time + " works for me", "Maya Chen · (555) 014-2287");
+          setStatus(statusMaya, "Confirming…", "active");
+          later(showTyping, 500);
+          later(function () {
+            hideTyping();
+            addMsg("ai", "Done — you're booked for " + dayName + " at " + time + ", Maya. And right now we're offering tomorrow's 10:00 AM slot to the next person on the waitlist, so that chair won't sit empty either.", "Willow Creek Dental Studio · simulated");
+            setStatus(statusMaya, "Booked · " + shortLabel, "done");
+            addFeed("Booked: Maya Chen, " + dayName + " " + time + " cleaning.");
+          }, 2000);
+          later(function () {
+            setStatus(statusDaniel, "Offered", "active");
+            addFeed("Tomorrow 10:00 AM now offered to Daniel Reyes, #2 on the waitlist.");
+          }, 3000);
+          later(function () {
+            addFeed("Daniel Reyes replied: yes — he can make tomorrow 10:00 AM.");
+          }, 4500);
+          later(function () {
+            setStatus(statusDaniel, "Booked · 10:00 AM", "done");
+            addFeed("Booked: Daniel Reyes, tomorrow 10:00 AM cleaning. Slot locked.");
+            addFeed("Front desk notified of both bookings.");
+          }, 5300);
+          later(function () {
+            showOutcome({
+              title: "Both chairs filled — Maya booked " + shortLabel + ", tomorrow covered too",
+              sub: "Maya got a time that suits her, and the AI still filled tomorrow's 10:00 AM cancellation from the waitlist. Two bookings, no phone tag.",
+              elapsedLead: "Both appointments sorted in",
+              elapsedTail: " — from one cancellation and one short text thread.",
+              did: [
+                "Detected the cancellation the moment it hit the schedule",
+                "Matched the waitlist by service — cleaning — and texted Maya first",
+                "Offered Maya real alternatives and booked her for " + dayName + " at " + time,
+                "Re-offered tomorrow's 10:00 AM slot to Daniel Reyes, #2 on the list",
+                "Booked Daniel when he confirmed and notified the front desk of both changes"
+              ],
+              preview: "Hi Maya, you're confirmed for " + dayName + " at " + time + " at Willow Creek Dental Studio for your cleaning. Reply C if you need to cancel."
+            });
+          }, 6300);
+        }
+
+        /* ----- Start / reset ----- */
+        function startDemo() {
+          startBtn.disabled = true;
+          startBtn.textContent = "Demo running…";
+          stage.classList.remove("hidden");
+          outcome.classList.add("hidden");
+          startTimer();
+          addDayline();
+          clearChips("The AI is about to text you…");
+          later(function () {
+            stage.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 80);
+          later(function () {
+            addFeed("Cancellation detected: tomorrow 10:00 AM cleaning is open.");
+          }, 500);
+          later(function () {
+            addFeed("Waitlist matched by service: 3 patients waiting for a cleaning.");
+          }, 1400);
+          later(showTyping, 2100);
+          later(function () {
+            hideTyping();
+            addMsg("ai", "Hi Maya, this is Willow Creek Dental Studio. Good news — a cleaning just opened up tomorrow at 10:00 AM, and you're first on our waitlist. Want it? Just reply here to claim it. We're holding the slot for a few minutes, and the first person to confirm gets the chair.", "Willow Creek Dental Studio · simulated");
+            setStatus(statusMaya, "Offered", "active");
+            addFeed("Offer texted to Maya Chen, #1 on the waitlist. Slot held for her reply.");
+            showChips("Reply as Maya Chen:", [
+              { label: "Yes, I'll take it", onPick: branchYes },
+              { label: "Can't make tomorrow", onPick: branchCant },
+              { label: "What about later this week?", onPick: branchLater }
+            ]);
+          }, 3600);
+        }
+
+        function resetDemo() {
+          clearPending();
+          stopTimer();
+          tenths = 0;
+          renderTimer();
+          hideTyping();
+          thread.innerHTML = "";
+          feed.innerHTML = '<li class="fempty" id="feedEmpty">Waiting for the cancellation to land…</li>';
+          setStatus(statusMaya, "Waiting", "");
+          setStatus(statusDaniel, "Waiting", "");
+          setStatus(statusPriya, "Waiting", "");
+          clearChips("The AI is about to text you…");
+          outcome.classList.add("hidden");
+          stage.classList.add("hidden");
+          startBtn.disabled = false;
+          startBtn.textContent = "Start the demo";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        startBtn.addEventListener("click", startDemo);
+        replayBtn.addEventListener("click", resetDemo);
+        renderTimer();
+      })();
+    </script>
+  </body>
+</html>
